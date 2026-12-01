@@ -290,30 +290,15 @@ def fitness_function(chromosome, ground_z):
     penetration = ground_penetration_penalty(foot_positions, ground_z)
 
     smoothness = smoothness_penalty(gait)
-    """Penalise abrupt changes in joint movement across a gait cycle.
-
-    Measures squared second differences in consecutive joint angles,
-    including the transition from the last frame to the first.
-    This encourages gradual motion and avoids sudden changes in
-    movement between frames.
-    """
+    # Penalise abrupt changes in joint angles to encourage smooth movement.
     swing = swing_clearance_penalty(foot_positions, ground_z, schedule, clearance=0.15)
-    """Evaluate whether swinging feet follow the intended lifting path.
-
-    Compares each swinging foot's height with a smooth target
-    trajectory that rises and falls during the swing phase.
-    This discourages the spider from keeping its feet on the
-    ground throughout the entire walking cycle.
-    """
+    # Encourage swing legs to lift above the ground during movement.
     target_x = create_horizontal_targets(schedule, step_length=0.8)
 
     horizontal = horizontal_movement_penalty(foot_positions, target_x)
-    """Penalise deviations from the target horizontal foot trajectories.
+    # Penalise deviations from the target horizontal foot positions.
 
-    Compares each foot's X coordinate with the desired position
-    during its walking cycle. This encourages coordinated forward
-    and backward foot movement rather than only vertical lifting.
-    """
+
     # Acceptable position errors, in the same units as foot coordinates.
     support_tolerance = 0.03
     penetration_tolerance = 0.01

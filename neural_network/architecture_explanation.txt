@@ -48,7 +48,22 @@ Gradient checks were performed on the network's layers, weights and biases.
 
 The tests passed, providing evidence that the network's forward propagation and backpropagation implementations work correctly.
 
-## 6. Design Decisions and Limitations
+## 6. Hyperparameter Justification
+
+The network uses a 2-64-128-64-24 architecture to learn the relationship between gait phase and the 24 joint angles. The three hidden layers provide
+capacity to learn non-linear movement patterns, although a smaller network could potentially achieve similar results.
+
+A learning rate of 0.001 was used to make gradual weight updates during training. A batch size of 32 balances frequent parameter updates with
+computational efficiency.
+
+Training was performed for 2,000 epochs. The final training MSE was 0.00490353 rad², while validation MSE was 0.00543094 rad². The relatively close results suggest that the network learned the target gait without
+a large observed training-validation performance gap.
+
+The best checkpoint was selected using validation loss rather than test performance, helping avoid direct tuning on the test set.
+
+These settings produced a working model, but they have not been proven optimal through an extensive hyperparameter search.
+
+## 7. Design Decisions and Limitations
 
 The network was implemented using NumPy to demonstrate an understanding of neural network calculations, particularly forward propagation, backpropagation and gradient descent.
 
