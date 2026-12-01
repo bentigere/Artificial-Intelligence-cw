@@ -7,7 +7,7 @@ clc;
 % Selects the raw or smoothed NN gait for animation.
 project_dir = fileparts(mfilename('fullpath'));
 addpath(project_dir);
-nn_gait_type = "smoothed";
+nn_gait_type = "tuned";
 
 switch nn_gait_type
     case "raw"
@@ -15,6 +15,9 @@ switch nn_gait_type
 
     case "smoothed"
         nn_file = 'nn_final_smoothed_gait.csv';
+
+    case "tuned"  
+        nn_file = 'nn_predicted_gait.csv';
 
     otherwise
         error('Unknown NN gait type.');

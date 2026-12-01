@@ -32,9 +32,9 @@ def main():
 
     # Training settings
     layer_sizes = (2, 64, 128, 64, 24)
-    learning_rate = 0.001
-    batch_size = 32
-    epochs = 500
+    learning_rate = 0.05
+    batch_size = 8
+    epochs = 2000
     seed = 42
 
     # Prepare data.
