@@ -100,23 +100,6 @@ The selected (tuned) model was trained for 2,000 epochs with a learning rate of 
 
 The complete evaluation and comparison are documented in `neural_network/evaluation_report.md`.
 
-### Training and Evaluation
-
-The final experiment used 2,000 epochs with a learning rate of 0.001, batch size of 32 and random seed of 42.
-
-The dataset was divided into 70% training, 15% validation and 15% testing.
-
-Final evaluation results:
-
-| Metric         |          Result |
-| -------------- | --------------: |
-| Training MSE   | 0.00490353 rad² |
-| Validation MSE | 0.00543094 rad² |
-| Test MSE       | 0.00511563 rad² |
-| Test MAE       |  0.05726265 rad |
-
-The complete evaluation and comparison are documented in `neural_network/evaluation_report.md`.
-
 ### MATLAB Animation
 
 1. Open the project folder in MATLAB.
@@ -167,7 +150,7 @@ uv run python -m neural_network.main
 
 **Note:** The commands above run the repository's NN entry point, which uses the tuned settings (learning rate 0.05, batch size 8). It writes its outputs to `models/spider_nn.npz`, `data/nn_evaluation_metrics.json` and `data/nn_predicted_gait.csv`. The baseline files document a separate experiment at learning rate 0.001, which is reproduced by the command below.
 
-### Reproducing the Final Neural Network Experiment
+### Reproducing the Baseline Neural Network Experiment
 
 The baseline Neural Network was trained for 2,000 epochs using the
 GA-generated gait in `data/best_gait_matlab.csv`.
