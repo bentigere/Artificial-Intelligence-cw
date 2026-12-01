@@ -72,13 +72,33 @@ The network uses a 2-64-128-64-24 architecture with ReLU hidden layers and a lin
 
 The GA-generated gait in `data/best_gait_matlab.csv` is used as the training target.
 
-### Final Neural Network Files
+### Baseline Neural Network Files
 
-- `data/nn_final_model.npz` - Final trained Neural Network model.
-- `data/nn_final_history.csv` - Final training history.
-- `data/nn_final_info.json` - Training configuration and evaluation information.
-- `data/nn_final_gait.csv` - Raw Neural Network predictions.
-- `data/nn_final_smoothed_gait.csv` - Smoothed Neural Network predictions.
+- `data/nn_final_model.npz` - Baseline model (learning rate 0.001, batch size 32).
+- `data/nn_final_history.csv` - Baseline training history.
+- `data/nn_final_info.json` - Baseline training configuration and evaluation information.
+- `data/nn_final_gait.csv` - Raw baseline predictions.
+- `data/nn_final_smoothed_gait.csv` - Smoothed baseline predictions.
+
+### Tuned Neural Network Files (selected model)
+
+- `data/nn_tuned_model.npz` - Selected model (learning rate 0.05, batch size 8).
+- `data/nn_tuned_history.csv` - Tuned training history.
+- `data/nn_tuned_info.json` - Tuned training configuration and evaluation information.
+- `data/nn_predicted_gait.csv` - Tuned model predictions, exported by `neural_network.main`.
+
+### Training and Evaluation
+
+The selected (tuned) model was trained for 2,000 epochs with a learning rate of 0.05, batch size of 8 and random seed of 42. The baseline used a learning rate of 0.001 and batch size of 32. Both used a 70% / 15% / 15% training, validation and test split.
+
+| Metric         |   Tuned (selected) |  Baseline |
+| -------------- | -----------------: | --------: |
+| Training MSE   |     0.0000659 rad² | 0.00490353 rad² |
+| Validation MSE |     0.0000981 rad² | 0.00543094 rad² |
+| Test MSE       |     0.0000997 rad² | 0.00511563 rad² |
+| Test MAE       |          0.00783 rad | 0.05726265 rad |
+
+The complete evaluation and comparison are documented in `neural_network/evaluation_report.md`.
 
 ### Training and Evaluation
 
@@ -101,7 +121,7 @@ The complete evaluation and comparison are documented in `neural_network/evaluat
 
 1. Open the project folder in MATLAB.
 2. Run `nn_main.m`.
-3. Choose `raw` to animate `data/nn_final_gait.csv`, or `smoothed` to animate `data/nn_final_smoothed_gait.csv`.
+3. Choose `raw` to animate `data/nn_final_gait.csv`, `smoothed` to animate `data/nn_final_smoothed_gait.csv`, or `tuned` to animate `data/nn_predicted_gait.csv`.
 
 The animation displays spider joint movements using the same geometry as the GA animation. It does not simulate physical forward movement.
 
@@ -121,11 +141,11 @@ To validate the smoothed gait, run:
 validate_smoothed_gait
 ```
 
-Smoothing reduced gait roughness by 65.23% in the final full-cycle comparison.
+Smoothing reduced baseline gait roughness by 65.23% in the baseline full-cycle comparison.
 
 ### Evaluation Graphs
 
-The final graphs are located in `images/nn_final/`:
+The baseline graphs are located in `images/nn_final/`, and the tuned model's graphs are in `images/nn/`:
 
 - `nn_training_loss.png` - Training and validation loss.
 - `nn_joint_predictions.png` - GA target versus NN predictions.
@@ -145,11 +165,11 @@ Alternatively, using uv:
 uv run python -m neural_network.main
 ```
 
-**Note:** The commands above run the repository's NN entry point. The saved `nn_final_*` files document the separately completed final experiment, running the entry point does not necessarily reproduce those exact files or settings.
+**Note:** The commands above run the repository's NN entry point, which uses the tuned settings (learning rate 0.05, batch size 8). It writes its outputs to `models/spider_nn.npz`, `data/nn_evaluation_metrics.json` and `data/nn_predicted_gait.csv`. The baseline files document a separate experiment at learning rate 0.001, which is reproduced by the command below.
 
 ### Reproducing the Final Neural Network Experiment
 
-The final Neural Network was trained for 2,000 epochs using the
+The baseline Neural Network was trained for 2,000 epochs using the
 GA-generated gait in `data/best_gait_matlab.csv`.
 
 To reproduce the experiment, run the following command from
@@ -160,7 +180,7 @@ python -m neural_network.reference_training --target data/best_gait_matlab.csv -
 ```
 
 This command reproduces training using the same dataset, architecture,
-random seed, batch size and learning rate as the final experiment.
+random seed, batch size and learning rate as the baseline experiment.
 
 The reproduced model and training history were verified to match
 the final saved model exactly, with a maximum history difference
