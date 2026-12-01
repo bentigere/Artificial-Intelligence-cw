@@ -1,0 +1,35 @@
+{
+  "label": "Reference checkpoint trained for evaluation; not the team's final selected model.",
+  "seed": 42,
+  "dataset_split_seed": 42,
+  "epochs": 2000,
+  "learning_rate": 0.05,
+  "batch_size": 8,
+  "architecture": [
+    2,
+    64,
+    128,
+    64,
+    24
+  ],
+  "target_path": "data\\best_gait_matlab.csv",
+  "target_sha256": "4fe31ce076cfbabf6acb8c0e6be1c254f99191794996a54dd47e072c9c1ca4d7",
+  "model_path": "data\\nn_tuned_model.npz",
+  "model_sha256": "81a9ade5d50342071badccbf272969adb6e61dbfd81dca2c0a46eb5a1122cd16",
+  "history_path": "data\\nn_tuned_history.csv",
+  "history_sha256": "897fb1961802f136f181a875bacb29efa548deabb55682f9ea6ff399805566ba",
+  "source_main_commit": "52228589ca7ecb411f2abd1ebb5d464a35fe146c",
+  "source_sha256": {
+    "network.py": "e3cb9780e34708ddd1c95dc89048116e5d744e635aefe128866f23f564fbd9df",
+    "dataset.py": "779b217c811be72bd642df8af787b46c0c78d3d26b196905f862bfeb3383762d",
+    "train.py": "469bb2c9015bdc6f7de2a0530fa838c498c7b5629b21c621015ae6fad26915fc"
+  },
+  "python_version": "3.11.9",
+  "numpy_version": "2.4.6",
+  "train_sample_count": 210,
+  "validation_sample_count": 45,
+  "first_epoch_train_mse": 0.04975971291258721,
+  "first_epoch_validation_mse": 0.05002413083730457,
+  "last_epoch_train_mse": 6.495328424050306e-05,
+  "last_epoch_validation_mse": 9.974502214791728e-05
+}
