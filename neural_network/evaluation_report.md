@@ -87,10 +87,12 @@ The following files were compared:
 
 | Metric | GA gait | Baseline raw | Baseline smoothed | Tuned raw |
 |---|---:|---:|---:|---:|
-| Roughness (rad) | 0.00029636 | 0.00188728 | 0.00065617 | 0.02446 |
+| Max adjacent step (rad) | 0.01623 | not recomputed | not recomputed | 0.02446 |
 | Full-gait MSE (rad²) | N/A | 0.00501446 | 0.00469493 | 0.0000758 |
 
-The baseline raw gait was rougher than the GA gait. Periodic smoothing, a circular moving average over 11 frames, reduced its roughness by 65.23% and its full-gait MSE by 6.37%. Smoothing was applied to the baseline only.
+The tuned model's largest step between adjacent frames is 0.024 rad, against 0.016 rad for the GA gait, so its peak motion is faster. The cycle still closes smoothly: the last-to-first step is 0.0087 rad, compared with 0.0096 rad for the GA gait.
+
+Earlier, the baseline raw gait was measured as rougher than the GA gait, and periodic smoothing (a circular moving average over 11 frames) reduced its roughness by 65.23%. That roughness figure uses a different definition from the max-step values above, so the two cannot be compared directly. Smoothing was applied to the baseline only.
 
 Full-gait MSE is calculated over all 300 frames, including training, validation and test frames. It is not held-out test performance.
 
