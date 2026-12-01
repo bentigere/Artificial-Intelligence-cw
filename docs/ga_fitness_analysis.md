@@ -14,6 +14,28 @@ The fitness function considers:
 
 These penalties guide the GA towards plausible walking movements without requiring a complete physics simulation.
 
+### Fitness Weights and Design Trade-offs
+
+The fitness function combines five movement penalties. Position errors are measured using mean squared differences and divided by squared tolerances so that different errors can be compared.
+
+| Penalty                   | Weight |                Tolerance |
+| ------------------------- | -----: | -----------------------: |
+| Support foot height       |    1.0 |                     0.03 |
+| Ground penetration        |    2.0 |                     0.01 |
+| Swing foot clearance      |    1.0 |                     0.02 |
+| Horizontal foot movement  |    1.0 |                     0.05 |
+| Joint movement smoothness |    0.1 | Not tolerance-normalised |
+
+Ground penetration receives a larger weight and a smaller tolerance because feet passing below the floor are undesirable. The remaining position penalties encourage appropriate foot support, lifting during swing and horizontal stepping movements.
+
+Smoothness is included to discourage sudden changes between consecutive frames. However, excessive emphasis on smoothness could discourage the leg movements needed for walking.
+
+These objectives involve trade-offs. For example, increasing swing height may improve foot clearance but increase errors in other movement targets.
+
+The weights and tolerances are design choices rather than experimentally proven optimal settings. They allow the GA to balance different movement objectives through a single fitness score.
+
+The final gait still contains some ground penetration. This shows that the GA improved the combined fitness score without eliminating every individual movement error.
+
 ## 2. Genetic Algorithm Performance
 
 The GA was executed using a population of 20 chromosomes over 100 generations.
